@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* Palette from the supplied layout: light, one blue accent, one dark band.
    Layout idea: compact single page; scenario viewer and spec sheet are tabbed so nothing sprawls. */
@@ -918,6 +918,26 @@ summary::after{color:var(--royal)}
   html.js .bt,html.js .ben-dev{opacity:1;transform:none}
 }
 .cfg .frame .cap{top:12px;bottom:auto}
+
+/* ---------- brand typography guide (Space Grotesk Light headings, DM Sans eyebrows) ---------- */
+.logo i{display:none}
+.logo .lg{width:24px;height:28px;display:block;flex:none;transition:transform .4s var(--ease)}
+.logo:hover .lg{transform:rotate(-8deg) scale(1.06)}
+.logo span{font-weight:600}
+.ftr .logo .lg path:first-child{fill:#fff}.ftr .logo .lg path:last-child{stroke:#102B50}
+.hero h1{font-weight:300;font-size:clamp(64px,7.4vw,96px);letter-spacing:-.03em}
+.h2,.ben .h2,.prod .h2,.docs .h2,.vs-top h3{font-weight:300;font-size:clamp(34px,3.9vw,56px);letter-spacing:-.025em;line-height:1.06}
+.uc-body h3,.cfg h3,.bt h3,.vs h4{font-weight:400;letter-spacing:-.015em}
+.uc-body h3{font-size:clamp(24px,2.1vw,28px)}
+.bt h3{font-size:clamp(20px,1.7vw,24px)}
+summary{font-weight:500}
+.eyebrow{background:none;padding:0;border-radius:0;font:500 13px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--royal)}
+.eyebrow::before{display:none}
+.btn{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:0;text-transform:none;border-radius:999px;padding:14px 22px}
+.nav .btn{text-transform:uppercase;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.1em;padding:10px 18px}
+.uc-more{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:0;text-transform:none;border-radius:999px;padding:12px 18px 12px 22px}
+.ben-dev .btn{font-size:15px}
+@media (max-width:720px){.hero h1{font-size:clamp(60px,19vw,84px)}}
 </style>
 </head>
 <body>
@@ -1034,7 +1054,7 @@ summary::after{color:var(--royal)}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="UDIR home"><i></i><span>UDIR</span></a>
+    <a class="logo" href="#top" aria-label="UDIR home"><svg class="lg" viewBox="0 0 28 32" aria-hidden="true"><path d="M14 1.5l11.5 4.1v9.3c0 7.4-4.9 13.3-11.5 15.9C7.4 28.2 2.5 22.3 2.5 14.9V5.6z" fill="#2455A6"/><path d="M9 15.6l3.4 3.4 6.6-6.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UDIR</span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#product">Product</a>
       <a href="#use-cases">Use cases</a>
@@ -1349,7 +1369,7 @@ summary::after{color:var(--royal)}
 <footer class="ftr">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#top"><i></i><span>UDIR</span></a>
+      <a class="logo" href="#top"><svg class="lg" viewBox="0 0 28 32" aria-hidden="true"><path d="M14 1.5l11.5 4.1v9.3c0 7.4-4.9 13.3-11.5 15.9C7.4 28.2 2.5 22.3 2.5 14.9V5.6z" fill="#2455A6"/><path d="M9 15.6l3.4 3.4 6.6-6.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UDIR</span></a>
       <nav aria-label="Footer"><a href="#product">Product</a><a href="#use-cases">Use cases</a><a href="#specifications">Specifications</a><a href="#contact">Contact</a></nav>
     </div>
     <p class="fine">UDIR, Universal Digital Identity Reader. All technical specifications, capabilities and product configurations are preliminary and subject to change following engineering development, interoperability testing and regulatory assessment. No certification is currently claimed.</p>
