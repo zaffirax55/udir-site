@@ -920,11 +920,11 @@ summary::after{color:var(--royal)}
 .cfg .frame .cap{top:12px;bottom:auto}
 
 /* ---------- brand typography guide (Space Grotesk Light headings, DM Sans eyebrows) ---------- */
-.logo i{display:none}
-.logo .lg{width:24px;height:28px;display:block;flex:none;transition:transform .4s var(--ease)}
-.logo:hover .lg{transform:rotate(-8deg) scale(1.06)}
-.logo span{font-weight:600}
-.ftr .logo .lg path:first-child{fill:#fff}.ftr .logo .lg path:last-child{stroke:#102B50}
+.logo{align-items:center;gap:12px}
+.logo i{display:block;width:30px;height:30px;border-radius:8px;background:var(--royal);flex:none;transition:transform .4s var(--ease)}
+.logo:hover i{transform:rotate(12deg) scale(1.06)}
+.logo span{font:700 21px/1 var(--display);letter-spacing:.05em;height:auto;display:block}
+.ftr .logo i{background:#fff}.ftr .logo span{color:#fff}
 .hero h1{font-weight:300;font-size:clamp(64px,7.4vw,96px);letter-spacing:-.03em}
 .h2,.ben .h2,.prod .h2,.docs .h2,.vs-top h3{font-weight:300;font-size:clamp(34px,3.9vw,56px);letter-spacing:-.025em;line-height:1.06}
 .uc-body h3,.cfg h3,.bt h3,.vs h4{font-weight:400;letter-spacing:-.015em}
@@ -1054,7 +1054,7 @@ summary{font-weight:500}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="UDIR home"><svg class="lg" viewBox="0 0 28 32" aria-hidden="true"><path d="M14 1.5l11.5 4.1v9.3c0 7.4-4.9 13.3-11.5 15.9C7.4 28.2 2.5 22.3 2.5 14.9V5.6z" fill="#2455A6"/><path d="M9 15.6l3.4 3.4 6.6-6.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UDIR</span></a>
+    <a class="logo" href="#top" aria-label="UDIR home"><i aria-hidden="true"></i><span>UDIR</span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#product">Product</a>
       <a href="#use-cases">Use cases</a>
@@ -1369,7 +1369,7 @@ summary{font-weight:500}
 <footer class="ftr">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#top"><svg class="lg" viewBox="0 0 28 32" aria-hidden="true"><path d="M14 1.5l11.5 4.1v9.3c0 7.4-4.9 13.3-11.5 15.9C7.4 28.2 2.5 22.3 2.5 14.9V5.6z" fill="#2455A6"/><path d="M9 15.6l3.4 3.4 6.6-6.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UDIR</span></a>
+      <a class="logo" href="#top"><i aria-hidden="true"></i><span>UDIR</span></a>
       <nav aria-label="Footer"><a href="#product">Product</a><a href="#use-cases">Use cases</a><a href="#specifications">Specifications</a><a href="#contact">Contact</a></nav>
     </div>
     <p class="fine">UDIR, Universal Digital Identity Reader. All technical specifications, capabilities and product configurations are preliminary and subject to change following engineering development, interoperability testing and regulatory assessment. No certification is currently claimed.</p>
