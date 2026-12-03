@@ -962,7 +962,7 @@ summary{font-weight:500}
 }
 
 /* ---------- pixel LED banner between Hero and Product ---------- */
-.pxband{position:relative;height:162px;background:#fff;overflow:hidden;margin-bottom:-24px}
+.pxband{position:relative;height:69px;background:#fff;overflow:hidden}
 .pxband canvas{display:block;width:100%;height:100%}
 .hero.va{border-bottom:0}
 .hero.vb{padding-bottom:clamp(18px,2vw,28px)}
@@ -2194,8 +2194,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var W=0,H=0,cell=6,P=12,topD=0,botD=0,dpr=1,run=true,off=0,last=0,t0=performance.now();
     function hash(a,b,c){var h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967295}
     function size(){
-      var b=hero.classList.contains('vb'); cell=innerWidth<720?5:6; P=cell*2;
-      topD=b?0:4*P; botD=4*P; var core=11*cell;
+      var b=hero.classList.contains('vb'); cell=innerWidth<720?2:3; P=cell*2;
+      topD=b?0:3*P; botD=3*P; var core=11*cell;
       el.style.height=(topD+core+botD)+'px'; el.classList.toggle('on-blue',b);
       W=el.clientWidth; H=topD+core+botD; dpr=Math.min(2,window.devicePixelRatio||1);
       cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px';
@@ -2228,12 +2228,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         for(var r=0;r<rows;r++){
           var y=cy0+r*cell+((cy1-cy0)-rows*cell)/2, tr=r-r0, lit=tr>=0&&tr<7&&(m>>tr)&1;
           if(lit){ctx.fillStyle=g>0.05?'#BFD6FF':'#EAF1FB'; ctx.fillRect(x,y,ds,ds)}
-          else{ctx.fillStyle=g>0.02?'rgba(91,143,224,'+(0.12+g*0.55).toFixed(3)+')':'rgba(140,169,204,.13)'; ctx.fillRect(x+1,y+1,ds-2,ds-2)}
+          else{ctx.fillStyle=g>0.02?'rgba(91,143,224,'+(0.12+g*0.55).toFixed(3)+')':'rgba(140,169,204,.13)'; ctx.fillRect(x+.5,y+.5,Math.max(1,ds-1),Math.max(1,ds-1))}
         }
       }
     }
     function frame(now){
-      if(run){var dt=last?Math.min(60,now-last):0; off=(off+dt*0.016)%N; draw((now-t0)/1000)}
+      if(run){var dt=last?Math.min(60,now-last):0; off=(off+dt*0.02)%N; draw((now-t0)/1000)}
       last=now; requestAnimationFrame(frame);
     }
     size();
