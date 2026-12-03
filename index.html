@@ -667,27 +667,28 @@ h1,h2,h3,h4,h5{color:var(--ink);font-weight:600}
 .hero .cap,.hero .v-ok{display:none!important}
 .hero .frame{animation:up 1s .1s var(--ease) both;color:var(--ink)}
 
-/* variant A: one flat colour, the 3D stage blends into it */
-.hero.va{background:#E9EEF6}
-.hero.va .frame{background:transparent;border:0;box-shadow:none;border-radius:0}
-.hero.va .v3d{background:transparent}
-.hero.va .v-ctl{background:rgba(255,255,255,.9)}
+/* variant A: full white hero */
+.hero.va{background:#FFFFFF;border-bottom:1px solid var(--line)}
+.hero .frame{background:transparent;border:0;box-shadow:none;border-radius:0}
+.hero .v3d{background:transparent}
+.hero.va .v-ctl{background:#F3F6FA;border-color:var(--line)}
 
-/* variant B: the animation frame is extended to a 16:9 stage that holds the text too */
-.hero.vb{background:var(--midnight)}
-.hero.vb .hero-bg{display:block;position:absolute;inset:0;overflow:hidden}
-.hero.vb .hero-bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
-.hero.vb .hero-bg .b1{width:48vw;height:48vw;max-width:680px;max-height:680px;right:-8%;top:-30%;background:radial-gradient(circle,#2455A6,transparent 68%);animation:blobA 18s ease-in-out infinite alternate}
-.hero.vb .hero-bg .b2{width:36vw;height:36vw;max-width:520px;max-height:520px;left:-6%;bottom:-36%;background:radial-gradient(circle,#8CA9CC,transparent 68%);opacity:.25;animation:blobB 22s ease-in-out infinite alternate}
-.hero.vb .wrap{position:relative;z-index:1}
-.hero.vb .hstage{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(90% 120% at 74% 30%,#FFFFFF 0,#EEF1FA 48%,#DCE3F2 100%);box-shadow:0 40px 90px -40px rgba(0,0,0,.6),0 0 0 1px rgba(140,169,204,.25);gap:0}
-.hero.vb .hstage .hero-txt{padding:clamp(26px,3.6vw,56px);position:relative;z-index:2}
-.hero.vb .hstage .frame{position:absolute;right:0;top:0;bottom:0;width:52%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:transparent;box-shadow:none}
-.hero.vb .hstage .ifaces{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hero.vb .hstage .ifaces li{flex-direction:row;align-items:center;gap:12px;padding:12px 14px}
-.hero.vb .hstage .ifaces .ic{height:auto;flex:none;width:44px;justify-content:center}
-@keyframes blobA{to{transform:translate(-14%,18%) scale(1.15)}}
-@keyframes blobB{to{transform:translate(22%,-16%) scale(1.2)}}
+/* variant B: full brand-blue hero, light text, the 3D stage sits straight on the blue */
+.hero.vb{background:radial-gradient(70% 90% at 78% 42%,#1D4A8C 0,rgba(29,74,140,0) 70%),linear-gradient(180deg,#0E2546 0,#102B50 100%)}
+.hero.vb h1{color:#fff}
+.hero.vb .hero-name{color:#8CA9CC}
+.hero.vb .hero-lead{color:#D5DFEC}
+.hero.vb .ifaces li{background:rgba(255,255,255,.06);border-color:rgba(140,169,204,.32);box-shadow:none}
+.hero.vb .ifaces li:hover,.hero.vb .ifaces li.lit{background:rgba(255,255,255,.12);border-color:#8CA9CC;box-shadow:0 14px 28px -18px rgba(0,0,0,.7)}
+.hero.vb .ifaces b{color:#fff}
+.hero.vb .ifaces .ic,.hero.vb .ifaces .ic svg{color:#BFD3EE}
+.hero.vb .t-eudi .ic img{background:#fff;border-radius:8px;padding:4px 6px;height:42px}
+.hero.vb .v-ctl{background:rgba(255,255,255,.08);border-color:rgba(140,169,204,.32);box-shadow:none}
+.hero.vb .v-ctl button{color:#D5DFEC}
+.hero.vb .v-ctl button[aria-pressed=true]{background:#fff;color:var(--midnight)}
+.hero.vb .v-ctl .tapb{color:#8CA9CC}
+.hero.vb .v-ctl .tapb[aria-pressed=true]{background:var(--royal);color:#fff}
+.hero.vb .hs span{color:#fff}
 
 /* ---------- product ---------- */
 .prod .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center}
@@ -869,8 +870,6 @@ summary::after{color:var(--royal)}
 }
 @media (max-width:1000px){
   .hero .hstage,.prod .wrap,.uc-main,.uc-cols,.docs-in{grid-template-columns:1fr}
-  .hero.vb .hstage{aspect-ratio:auto;grid-template-columns:1fr}
-  .hero.vb .hstage .frame{position:relative;width:100%;height:auto;aspect-ratio:1/1;max-width:none}
   .hero .frame{max-width:none}
   .vs-row{grid-template-columns:1fr}
   .vs:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}
@@ -884,20 +883,16 @@ summary::after{color:var(--royal)}
   .hero .wrap{display:block}
   .hero .wrap>div.hstage{display:flex;flex-direction:column;align-items:stretch;gap:20px}
   .hero .hstage>div.hero-txt{display:block}
-  .hero.vb .wrap>div.hstage{gap:0}
   .hero h1{font-size:clamp(64px,22vw,96px)}
   .hero-lead{font-size:15.5px;margin-top:16px}
-  .hero .ifaces,.hero.vb .hstage .ifaces{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-  .hero .ifaces li,.hero.vb .hstage .ifaces li{flex-direction:row;align-items:center;text-align:left;padding:12px;gap:10px}
+  .hero .ifaces{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .hero .ifaces li{flex-direction:row;align-items:center;text-align:left;padding:12px;gap:10px}
   .hero .ifaces .ic{height:auto;width:38px;flex:none;justify-content:center}
   .hero .ifaces .ic svg{height:30px}
   .hero .ifaces .ic img{height:30px}
   .hero .ifaces b{font-size:12.5px}
   .hero .ifaces span{display:none}
   .hero .frame{order:2;margin-top:0;aspect-ratio:auto}
-  .hero.vb .hstage{border-radius:18px}
-  .hero.vb .hstage .hero-txt{padding:22px 18px 4px}
-  .hero.vb .hstage .frame{aspect-ratio:auto;height:clamp(430px,120vw,560px)}
   .ben-grid{grid-template-columns:1fr;grid-auto-rows:auto}
   .ben-dev{aspect-ratio:4/3}
   .bt{padding:20px 20px 22px}
@@ -1381,8 +1376,8 @@ summary{font-weight:500}
 <!-- Design review only: lets the customer compare the two hero layouts. Remove before launch. -->
 <div class="rv" id="rv" role="group" aria-label="Design review: hero layout">
   <span>Hero</span>
-  <button type="button" data-hero="a" aria-pressed="true">A · one colour</button>
-  <button type="button" data-hero="b" aria-pressed="false">B · 16:9 frame</button>
+  <button type="button" data-hero="a" aria-pressed="true">A · white</button>
+  <button type="button" data-hero="b" aria-pressed="false">B · blue</button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
