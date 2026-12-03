@@ -960,6 +960,12 @@ summary{font-weight:500}
   .hero.vb .t-eudi .ic img{height:34px;padding:3px 4px}
   .hero .ifaces b{font-size:13px}
 }
+
+/* ---------- pixel LED banner between Hero and Product ---------- */
+.pxband{position:relative;height:162px;background:#fff;overflow:hidden;margin-bottom:-24px}
+.pxband canvas{display:block;width:100%;height:100%}
+.hero.va{border-bottom:0}
+.hero.vb{padding-bottom:clamp(18px,2vw,28px)}
 </style>
 </head>
 <body>
@@ -1119,7 +1125,7 @@ summary{font-weight:500}
       <figcaption class="cap"><i></i>Concept 3D model · drag to rotate</figcaption>
     </figure>
   </div></div>
-</section>
+</section><div class="pxband" id="pxband" aria-hidden="true"><canvas></canvas></div>
 <!-- PRODUCT -->
 <section class="sec prod" id="product">
   <div class="wrap">
@@ -2160,6 +2166,82 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  })();
+
+
+  /* ---------- pixel LED banner between Hero and Product ---------- */
+  (function(){
+    var el=$('#pxband'), hero=$('#hero'); if(!el||!hero)return;
+    var cv=el.querySelector('canvas'), ctx=cv.getContext('2d');
+    var G={
+      'A':['01110','10001','10001','11111','10001','10001','10001'],'B':['11110','10001','10001','11110','10001','10001','11110'],
+      'C':['01110','10001','10000','10000','10000','10001','01110'],'D':['11110','10001','10001','10001','10001','10001','11110'],
+      'E':['11111','10000','10000','11110','10000','10000','11111'],'F':['11111','10000','10000','11110','10000','10000','10000'],
+      'G':['01110','10001','10000','10111','10001','10001','01111'],'I':['01110','00100','00100','00100','00100','00100','01110'],
+      'L':['10000','10000','10000','10000','10000','10000','11111'],'M':['10001','11011','10101','10101','10001','10001','10001'],
+      'N':['10001','11001','10101','10011','10001','10001','10001'],'O':['01110','10001','10001','10001','10001','10001','01110'],
+      'Q':['01110','10001','10001','10001','10101','10010','01101'],'R':['11110','10001','10001','11110','10100','10010','10001'],
+      'S':['01111','10000','10000','01110','00001','00001','11110'],'T':['11111','00100','00100','00100','00100','00100','00100'],
+      'U':['10001','10001','10001','10001','10001','10001','01110'],'V':['10001','10001','10001','10001','10001','01010','00100'],
+      'W':['10001','10001','10001','10101','10101','10101','01010'],'1':['00100','01100','00100','00100','00100','00100','01110'],
+      '8':['01110','10001','10001','01110','10001','10001','01110'],'+':['00000','00100','00100','11111','00100','00100','00000'],
+      '-':['00000','00000','00000','11111','00000','00000','00000'],'*':['00','00','11','11','00','00','00'],' ':['000','000','000','000','000','000','000']
+    };
+    var MSG='EUDI WALLET * MOBILE ID * MDL * AGE 18+ * OFFLINE VERIFICATION * NFC * BLE * QR * USB-C * ';
+    var cols=[];
+    MSG.split('').forEach(function(ch){var g=G[ch]||G[' '],w=g[0].length;for(var x=0;x<w;x++){var m=0;for(var y=0;y<7;y++)if(g[y][x]==='1')m|=1<<y;cols.push(m)}if(ch!==' ')cols.push(0)});
+    var N=cols.length, BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+    var W=0,H=0,cell=6,P=12,topD=0,botD=0,dpr=1,run=true,off=0,last=0,t0=performance.now();
+    function hash(a,b,c){var h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967295}
+    function size(){
+      var b=hero.classList.contains('vb'); cell=innerWidth<720?5:6; P=cell*2;
+      topD=b?0:4*P; botD=4*P; var core=11*cell;
+      el.style.height=(topD+core+botD)+'px'; el.classList.toggle('on-blue',b);
+      W=el.clientWidth; H=topD+core+botD; dpr=Math.min(2,window.devicePixelRatio||1);
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function draw(t){
+      var MID='#102B50'; ctx.clearRect(0,0,W,H);
+      var cy0=topD, cy1=H-botD;
+      ctx.fillStyle=MID; ctx.fillRect(0,cy0,W,cy1-cy0);
+      var cs=Math.ceil(W/P), tick=Math.floor(t*2.2);
+      function zone(y0,rows,dir){
+        for(var k=0;k<rows;k++){
+          var depth=dir>0?(k+1):(rows-k);
+          for(var c=0;c<cs;c++){
+            var d=(depth)/(rows+1)+0.16*Math.sin(c*0.09+t*0.9+k*0.7);
+            if(BAY[k&3][c&3]/16<d){
+              var sp=hash(c,k+dir*31,tick)<0.05;
+              ctx.fillStyle=sp?'#2455A6':MID;
+              ctx.fillRect(c*P,y0+k*P,P,P);
+            }
+          }
+        }
+      }
+      if(topD)zone(0,topD/P,1);
+      zone(cy1,botD/P,-1);
+      var rows=Math.floor((cy1-cy0)/cell), r0=Math.floor((rows-7)/2), cn=Math.ceil(W/cell)+1;
+      var frac=off-Math.floor(off), base=Math.floor(off), sw=((t*0.22)%1.5-0.25)*W, ds=cell-1;
+      for(var i=0;i<cn;i++){
+        var x=(i-frac)*cell, m=cols[(i+base)%N], g=Math.max(0,1-Math.abs(x-sw)/(W*0.09));
+        for(var r=0;r<rows;r++){
+          var y=cy0+r*cell+((cy1-cy0)-rows*cell)/2, tr=r-r0, lit=tr>=0&&tr<7&&(m>>tr)&1;
+          if(lit){ctx.fillStyle=g>0.05?'#BFD6FF':'#EAF1FB'; ctx.fillRect(x,y,ds,ds)}
+          else{ctx.fillStyle=g>0.02?'rgba(91,143,224,'+(0.12+g*0.55).toFixed(3)+')':'rgba(140,169,204,.13)'; ctx.fillRect(x+1,y+1,ds-2,ds-2)}
+        }
+      }
+    }
+    function frame(now){
+      if(run){var dt=last?Math.min(60,now-last):0; off=(off+dt*0.016)%N; draw((now-t0)/1000)}
+      last=now; requestAnimationFrame(frame);
+    }
+    size();
+    if(window.ResizeObserver)new ResizeObserver(function(){size();if(reduce)draw(0)}).observe(el); else window.addEventListener('resize',size);
+    new MutationObserver(function(){size();if(reduce)draw(0)}).observe(hero,{attributes:true,attributeFilter:['class']});
+    if(reduce){draw(0);return}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){run=es[0].isIntersecting;last=0}).observe(el);
+    requestAnimationFrame(frame);
   })();
 
   /* ---------- hero capability tiles: a soft highlight walks across them ---------- */
