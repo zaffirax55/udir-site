@@ -933,6 +933,33 @@ summary{font-weight:500}
 .uc-more{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:0;text-transform:none;border-radius:999px;padding:12px 18px 12px 22px}
 .ben-dev .btn{font-size:15px}
 @media (max-width:720px){.hero h1{font-size:clamp(60px,19vw,84px)}}
+
+/* ---------- hero: bigger, fuller type (Dec 3) ---------- */
+.hero{padding:clamp(28px,3vw,44px) 0 clamp(32px,3.2vw,48px)}
+.hero .hstage{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,3.4vw,56px)}
+.hero h1{font-weight:500;font-size:clamp(96px,12.2vw,184px);line-height:.84;letter-spacing:-.045em;margin-left:-.05em}
+.hero-name{margin-top:20px;font:500 clamp(20px,1.95vw,28px)/1.2 var(--display);letter-spacing:-.005em}
+.hero-lead{margin-top:24px;font-size:clamp(17px,1.38vw,20px);line-height:1.55;max-width:36em}
+.hero .ifaces{gap:14px;margin-top:36px}
+.hero .ifaces li{padding:20px 18px 19px;gap:16px;border-radius:16px}
+.hero .ifaces .ic{height:52px}
+.hero .ifaces .ic svg{height:46px}
+.hero .ifaces .ic img{height:50px}
+.hero .t-age .ic svg{height:42px}
+.hero.vb .t-eudi .ic img{height:50px}
+.hero .ifaces b{font-size:15px;font-weight:500;line-height:1.35}
+@media (max-width:1180px){.hero .ifaces{grid-template-columns:1fr 1fr}.hero .ifaces li{flex-direction:row;align-items:center;padding:14px 16px}.hero .ifaces .ic{height:auto;width:50px;flex:none;justify-content:center}.hero .ifaces .ic svg{height:38px}.hero .ifaces .ic img{height:40px}}
+@media (max-width:720px){
+  .hero h1{font-size:clamp(84px,27vw,120px)}
+  .hero-name{font-size:20px;margin-top:14px}
+  .hero-lead{font-size:16.5px;margin-top:16px}
+  .hero .ifaces{margin-top:22px;gap:10px}
+  .hero .ifaces li{padding:12px}
+  .hero .ifaces .ic{width:40px}
+  .hero .ifaces .ic svg{height:32px}.hero .ifaces .ic img{height:32px}
+  .hero.vb .t-eudi .ic img{height:34px;padding:3px 4px}
+  .hero .ifaces b{font-size:13px}
+}
 </style>
 </head>
 <body>
